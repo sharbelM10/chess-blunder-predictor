@@ -5,7 +5,7 @@ An end-to-end, explainable Machine Learning application that predicts **human bl
 
 ![Single Game Analysis](assets/single_game_analysis.png)
 ![Player Scouting Report](assets/player_scouting.png)
--->
+
 
 ---
 
