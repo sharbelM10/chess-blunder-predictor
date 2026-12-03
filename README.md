@@ -2,7 +2,6 @@
 
 An end-to-end, explainable Machine Learning application that predicts **human blunder risk strictly before a move is played** and estimates **player ELO strength** across Lichess and Chess.com — powered by LightGBM, SHAP, Stockfish 19, and Streamlit.
 
-Add screenshots after pushing to GitHub (recommended: 2 clean captures in assets/) -->
 
 ![Single Game Analysis](assets/single_game_analysis.png)
 ![Player Scouting Report](assets/player_scouting.png)
