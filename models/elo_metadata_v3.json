@@ -1,0 +1,405 @@
+{
+  "model_version": "lgbm_elo_v3_2d_balanced",
+  "target": "player_elo",
+  "features": [
+    "p_mean_win_loss",
+    "p_median_win_loss",
+    "p_p75_win_loss",
+    "p_p90_win_loss",
+    "p_max_win_loss",
+    "p_win_loss_competitive",
+    "p_acpl_capped",
+    "p_acpl_all_moves",
+    "p_acpl_out_of_book",
+    "p_lichess_acc_mean",
+    "p_lichess_acc_game",
+    "p_lichess_acc_vol_weighted",
+    "p_lichess_acc_harmonic",
+    "p_lichess_acc_out_of_book",
+    "p_lichess_acc_competitive",
+    "p_lichess_acc_opening",
+    "p_lichess_acc_middlegame",
+    "p_lichess_acc_endgame",
+    "p_top1_proxy_rate",
+    "p_top2_proxy_rate",
+    "p_zero_loss_rate",
+    "p_inaccuracy_rate",
+    "p_mistake_rate",
+    "p_blunder_rate",
+    "p_blunder_count",
+    "p_lost_pos_rate",
+    "p_lost_pos_moves",
+    "p_mean_abs_momentum",
+    "p_mean_volatility",
+    "p_left_book_first",
+    "p_opening_win_loss",
+    "p_middlegame_win_loss",
+    "p_endgame_win_loss",
+    "p_endgame_blunder_rate",
+    "p_did_castle",
+    "p_castling_move_num",
+    "p_developed_minors_m10",
+    "p_early_queen_move",
+    "p_punish_opp_mistake_rate",
+    "p_complex_pos_win_loss",
+    "p_missed_mate_1_3_count",
+    "p_missed_free_capture_rate",
+    "p_missed_free_capture_count",
+    "p_avg_hanging_pieces",
+    "p_left_hanging_rate",
+    "p_check_rate",
+    "p_capture_rate",
+    "p_center_control_ratio",
+    "p_avg_active_pieces_mobility",
+    "p_pawn_weakness",
+    "p_rook_open_file_rate",
+    "p_king_pawn_shield",
+    "p_avg_think_time_norm",
+    "p_std_think_time_norm",
+    "p_opening_think_norm",
+    "p_middlegame_think_norm",
+    "p_mid_to_open_think_ratio",
+    "p_fast_move_rate",
+    "p_long_think_rate",
+    "p_clock_end_ratio",
+    "p_time_trouble_rate",
+    "p_flagged_or_crit_clock",
+    "p_think_complexity_corr",
+    "p_player_won_eval",
+    "p_resign_eval_deficit",
+    "o_mean_win_loss",
+    "o_p90_win_loss",
+    "o_acpl_capped",
+    "o_acpl_all_moves",
+    "o_acpl_out_of_book",
+    "o_lichess_acc_mean",
+    "o_lichess_acc_game",
+    "o_lichess_acc_harmonic",
+    "o_lichess_acc_out_of_book",
+    "o_lichess_acc_competitive",
+    "o_top1_proxy_rate",
+    "o_top2_proxy_rate",
+    "o_zero_loss_rate",
+    "o_inaccuracy_rate",
+    "o_mistake_rate",
+    "o_blunder_rate",
+    "o_opening_win_loss",
+    "o_middlegame_win_loss",
+    "o_endgame_win_loss",
+    "o_punish_opp_mistake_rate",
+    "o_complex_pos_win_loss",
+    "o_missed_mate_1_3_count",
+    "o_missed_free_capture_rate",
+    "o_did_castle",
+    "o_developed_minors_m10",
+    "o_early_queen_move",
+    "o_left_hanging_rate",
+    "o_avg_active_pieces_mobility",
+    "o_pawn_weakness",
+    "o_rook_open_file_rate",
+    "o_avg_think_time_norm",
+    "o_opening_think_norm",
+    "o_mid_to_open_think_ratio",
+    "o_time_trouble_rate",
+    "o_lost_pos_rate",
+    "g_base_time_sec",
+    "g_increment_sec",
+    "g_total_plies",
+    "g_book_plies",
+    "g_lead_changes",
+    "g_lead_changes_per_move",
+    "g_ended_in_checkmate",
+    "g_final_abs_material_diff",
+    "g_final_abs_win_margin",
+    "g_avg_acpl_capped",
+    "g_max_acpl_capped",
+    "g_avg_acpl_all_moves",
+    "g_max_acpl_all_moves",
+    "g_avg_opening_loss",
+    "g_avg_lichess_acc",
+    "g_avg_lichess_acc_game",
+    "g_min_lichess_acc_game",
+    "g_avg_lichess_acc_oob",
+    "g_avg_blunder_rate",
+    "g_min_blunder_rate",
+    "g_avg_missed_free_capture_rate",
+    "g_max_lost_pos_rate",
+    "g_avg_think_norm"
+  ],
+  "best_config_name": "Smooth-63-Slow (Huber alpha=200, 2D ELO x TC Balanced)",
+  "best_params": {
+    "objective": "huber",
+    "alpha": 200.0,
+    "n_estimators": 2521,
+    "learning_rate": 0.02,
+    "num_leaves": 63,
+    "min_child_samples": 90,
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.55,
+    "reg_lambda": 30.0,
+    "reg_alpha": 2.0,
+    "random_state": 42,
+    "n_jobs": -1,
+    "verbose": -1
+  },
+  "train_summary": {
+    "n_rows": 53000,
+    "n_games": 26500,
+    "sampling": "stratified_6_buckets_2d_elo_x_tc_balanced_weights",
+    "raw_elo_mean": 1539.2062641509433,
+    "weighted_elo_mean": 1634.5808310407126,
+    "tc_prior_diagnostic": [
+      {
+        "tc_pool": "Bullet (<3m)",
+        "n_rows": 11166,
+        "raw_mean_elo": 1512.655024180548,
+        "weighted_mean_elo": 1640.439995767195
+      },
+      {
+        "tc_pool": "Fast Blitz (3m)",
+        "n_rows": 15096,
+        "raw_mean_elo": 1800.6082405935347,
+        "weighted_mean_elo": 1650.5489457773315
+      },
+      {
+        "tc_pool": "Slow Blitz (5m)",
+        "n_rows": 11002,
+        "raw_mean_elo": 1333.6982366842392,
+        "weighted_mean_elo": 1622.6367577558901
+      },
+      {
+        "tc_pool": "Rapid (10m+)",
+        "n_rows": 15736,
+        "raw_mean_elo": 1450.9593289273005,
+        "weighted_mean_elo": 1623.4554243858902
+      }
+    ]
+  },
+  "cv_best": {
+    "mae": 248.53872740715883,
+    "rmse": 310.9091702873947,
+    "medae": 211.38772245948894,
+    "r2": 0.6225668468954051,
+    "within_150": 0.3677547169811321,
+    "within_200": 0.47588679245283017,
+    "within_300": 0.6622264150943397
+  },
+  "test_metrics_player": {
+    "mae": 246.3342737067635,
+    "rmse": 313.7008998382553,
+    "medae": 201.77821406883334,
+    "r2": 0.4539973931778347,
+    "within_150": 0.394,
+    "within_200": 0.495,
+    "within_300": 0.675
+  },
+  "test_metrics_game_avg": {
+    "mae": 236.9863136206717,
+    "rmse": 301.92402068699175,
+    "medae": 195.09616918236782,
+    "r2": 0.4778214236608047,
+    "within_150": 0.403,
+    "within_200": 0.516,
+    "within_300": 0.699
+  },
+  "test_bucket_breakdown": {
+    "<1200": {
+      "n": 434,
+      "mae": 256.7415462792911,
+      "bias": 221.64454417940766,
+      "within_200": 0.47465437788018433
+    },
+    "1200-1499": {
+      "n": 446,
+      "mae": 219.43046048652582,
+      "bias": 27.392898293424587,
+      "within_200": 0.5112107623318386
+    },
+    "1500-1799": {
+      "n": 533,
+      "mae": 215.72625128505533,
+      "bias": -44.25046246100056,
+      "within_200": 0.5609756097560976
+    },
+    "1800-2099": {
+      "n": 353,
+      "mae": 239.75351278030152,
+      "bias": -183.263783334371,
+      "within_200": 0.5297450424929179
+    },
+    "2100+": {
+      "n": 234,
+      "mae": 357.9557649783895,
+      "bias": -353.40436413563873,
+      "within_200": 0.29914529914529914
+    }
+  },
+  "test_low_elo_subsplit": {
+    "<950": {
+      "n": 150,
+      "mae": 279.5889326724849,
+      "bias": 264.2387146348972,
+      "within_200": 0.3933333333333333
+    },
+    "950-1199": {
+      "n": 284,
+      "mae": 244.67426473359023,
+      "bias": 199.14762316418432,
+      "within_200": 0.5176056338028169
+    }
+  },
+  "test_tc_breakdown": {
+    "Bullet (<3m)": {
+      "n": 434,
+      "actual_mean": 1662.6774193548388,
+      "mae": 266.9121046069211,
+      "bias": -68.01543600291114
+    },
+    "Fast Blitz (3m)": {
+      "n": 556,
+      "actual_mean": 1715.1492805755395,
+      "mae": 256.4988171158119,
+      "bias": -74.80691149278123
+    },
+    "Slow Blitz (5m)": {
+      "n": 392,
+      "actual_mean": 1459.5280612244899,
+      "mae": 248.2819095642727,
+      "bias": -23.68900104274047
+    },
+    "Rapid (10m+)": {
+      "n": 618,
+      "actual_mean": 1435.5242718446602,
+      "mae": 221.50298244099815,
+      "bias": 28.85786734668063
+    }
+  },
+  "top_features_gain": [
+    {
+      "feature": "g_max_acpl_capped",
+      "gain": 14178751166.59375,
+      "gain_pct": 14.265649374434847
+    },
+    {
+      "feature": "g_avg_opening_loss",
+      "gain": 11605495923.796875,
+      "gain_pct": 11.676623259698022
+    },
+    {
+      "feature": "g_avg_acpl_capped",
+      "gain": 4407842897.1015625,
+      "gain_pct": 4.434857522275724
+    },
+    {
+      "feature": "g_avg_think_norm",
+      "gain": 2911026245.1953125,
+      "gain_pct": 2.9288672356121466
+    },
+    {
+      "feature": "g_base_time_sec",
+      "gain": 2855207433.1015625,
+      "gain_pct": 2.8727063232390577
+    },
+    {
+      "feature": "p_opening_think_norm",
+      "gain": 2758964161.3046875,
+      "gain_pct": 2.7758731992233483
+    },
+    {
+      "feature": "g_final_abs_material_diff",
+      "gain": 2156413452.8046875,
+      "gain_pct": 2.1696296001375117
+    },
+    {
+      "feature": "o_opening_think_norm",
+      "gain": 2144663479.09375,
+      "gain_pct": 2.1578076136205335
+    },
+    {
+      "feature": "g_increment_sec",
+      "gain": 2063769186.8984375,
+      "gain_pct": 2.076417539467152
+    },
+    {
+      "feature": "o_mid_to_open_think_ratio",
+      "gain": 2032613114.4921875,
+      "gain_pct": 2.0450705188720484
+    },
+    {
+      "feature": "p_fast_move_rate",
+      "gain": 1803024003.59375,
+      "gain_pct": 1.8140743106882087
+    },
+    {
+      "feature": "p_capture_rate",
+      "gain": 1665015594.3046875,
+      "gain_pct": 1.6752200805441702
+    },
+    {
+      "feature": "p_std_think_time_norm",
+      "gain": 1597783616.6953125,
+      "gain_pct": 1.607576054067076
+    },
+    {
+      "feature": "p_mid_to_open_think_ratio",
+      "gain": 1503505110.6953125,
+      "gain_pct": 1.512719737432481
+    },
+    {
+      "feature": "p_clock_end_ratio",
+      "gain": 1435315137.1015625,
+      "gain_pct": 1.444111843640513
+    },
+    {
+      "feature": "g_max_acpl_all_moves",
+      "gain": 1432675899.296875,
+      "gain_pct": 1.4414564305723905
+    },
+    {
+      "feature": "g_avg_acpl_all_moves",
+      "gain": 1289902539.796875,
+      "gain_pct": 1.2978080469660904
+    },
+    {
+      "feature": "g_book_plies",
+      "gain": 1245718647.3984375,
+      "gain_pct": 1.2533533619555421
+    },
+    {
+      "feature": "g_total_plies",
+      "gain": 1180419305.3984375,
+      "gain_pct": 1.1876538157537526
+    },
+    {
+      "feature": "p_think_complexity_corr",
+      "gain": 1096281770.59375,
+      "gain_pct": 1.1030006219251642
+    },
+    {
+      "feature": "p_avg_think_time_norm",
+      "gain": 1041862008.703125,
+      "gain_pct": 1.0482473342025482
+    },
+    {
+      "feature": "p_opening_win_loss",
+      "gain": 1028513280.40625,
+      "gain_pct": 1.0348167947114202
+    },
+    {
+      "feature": "o_avg_think_time_norm",
+      "gain": 1020472598.6953125,
+      "gain_pct": 1.0267268335666107
+    },
+    {
+      "feature": "g_max_lost_pos_rate",
+      "gain": 963486725.3046875,
+      "gain_pct": 0.9693917072543622
+    },
+    {
+      "feature": "p_king_pawn_shield",
+      "gain": 958181882.3125,
+      "gain_pct": 0.9640543521358609
+    }
+  ]
+}

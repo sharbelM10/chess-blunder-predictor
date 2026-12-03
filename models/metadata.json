@@ -1,0 +1,78 @@
+{
+  "model_version": "lgbm_blunder_v1",
+  "trained_at_utc": "2026-11-30T21:35:33.345254+00:00",
+  "features": [
+    "player_elo",
+    "opponent_elo",
+    "clock_before_sec",
+    "ply",
+    "win_before",
+    "opponent_clock_sec",
+    "clock_ratio",
+    "clock_diff",
+    "elo_diff",
+    "prev_think_time",
+    "avg_think_time_ratio",
+    "eval_momentum_2",
+    "eval_volatility_4",
+    "opponent_prev_loss",
+    "player_prev_loss",
+    "player_recent_blunders_6",
+    "piece_count",
+    "material_balance",
+    "queens_on_board",
+    "eval_material_gap",
+    "num_legal_moves",
+    "num_legal_captures",
+    "attacked_pieces",
+    "hanging_pieces"
+  ],
+  "dropped_features": [
+    "base_time_sec",
+    "increment_sec",
+    "is_check",
+    "pinned_pieces"
+  ],
+  "lgbm_params": {
+    "n_estimators": 540,
+    "learning_rate": 0.03,
+    "num_leaves": 23,
+    "min_child_samples": 200,
+    "colsample_bytree": 0.75,
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "reg_alpha": 1.0,
+    "reg_lambda": 5.0
+  },
+  "calibration_method": "none (raw LightGBM well-calibrated, Train OOF ECE=0.00071)",
+  "risk_tiers": {
+    "low_max": 0.1,
+    "elevated_max": 0.25,
+    "high_max": 0.4
+  },
+  "train_summary": {
+    "games": 4000,
+    "moves": 213333,
+    "blunder_rate": 0.06533447708512044
+  },
+  "test_summary": {
+    "games": 1000,
+    "moves": 54516,
+    "blunder_rate": 0.06669601584855822,
+    "metrics": {
+      "pr_auc": 0.2697082737887969,
+      "roc_auc": 0.8330720247732321,
+      "log_loss": 0.19512585349697717,
+      "brier": 0.05452260797924223,
+      "ece_10b": 0.001028985992821497,
+      "brier_skill_score": 0.12412793272955136
+    },
+    "dummy_metrics": {
+      "pr_auc": 0.06669601584855822,
+      "roc_auc": 0.5,
+      "log_loss": 0.24502255558243308,
+      "brier": 0.062249511106291434,
+      "ece_10b": 0.0013615387634377946
+    }
+  }
+}

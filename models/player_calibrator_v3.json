@@ -1,0 +1,101 @@
+{
+  "calibrator_version": "scaleinv5_ridge_v3",
+  "base_model_version": "lgbm_elo_v3_2d_balanced",
+  "scale": "lichess",
+  "min_games": 2,
+  "clip_min": 400.0,
+  "clip_max": 3200.0,
+  "features": [
+    "v3_gavg_mean",
+    "v3_gavg_median",
+    "v3_side_mean",
+    "v3_side_median",
+    "v3_gavg_std"
+  ],
+  "intercept": -733.5495570059804,
+  "coefficients": {
+    "v3_gavg_mean": 1.0390335192924027,
+    "v3_gavg_median": 0.20399083740612103,
+    "v3_side_mean": 0.46297165217253267,
+    "v3_side_median": -0.25620816360449683,
+    "v3_gavg_std": -0.029512707704056177
+  },
+  "ridge_alpha": 1.5117750706156616,
+  "elo_slope_sum": 1.4497878452665596,
+  "fixed_point_elo": 1630.8790126848671,
+  "n_calibration_players": 900,
+  "oof_metrics_5g": {
+    "mae": 161.5759252916464,
+    "rmse": 203.73157172402958,
+    "medae": 137.53800846461667,
+    "r2": 0.8451458044242189,
+    "within_150": 0.54,
+    "within_200": 0.6566666666666666
+  },
+  "oof_metrics_3g_transfer": {
+    "mae": 185.25163865048523,
+    "rmse": 233.2293808033471,
+    "medae": 156.54841341962083,
+    "r2": 0.7970575851680659,
+    "within_150": 0.47555555555555556,
+    "within_200": 0.6055555555555555
+  },
+  "baseline_metrics_5g": {
+    "mae": 211.3156531848316,
+    "rmse": 252.36161970683523,
+    "medae": 197.1682173663836,
+    "r2": 0.7623964541621264,
+    "within_150": 0.37666666666666665,
+    "within_200": 0.5066666666666667
+  },
+  "bucket_breakdown_5g": {
+    "<950": {
+      "n": 150,
+      "baseline_mae": 299.00934819937424,
+      "baseline_bias": 299.00934819937424,
+      "ridge_mae": 146.31152090987118,
+      "ridge_bias": 77.96943176764566,
+      "ridge_within_200": 0.7066666666666667
+    },
+    "950-1199": {
+      "n": 150,
+      "baseline_mae": 243.15547462121884,
+      "baseline_bias": 237.5991748039537,
+      "ridge_mae": 182.84344735569346,
+      "ridge_bias": 102.40733283124749,
+      "ridge_within_200": 0.6
+    },
+    "1200-1499": {
+      "n": 150,
+      "baseline_mae": 157.03605096244755,
+      "baseline_bias": 128.15007634036203,
+      "ridge_mae": 158.73784947770363,
+      "ridge_bias": 61.63380547922882,
+      "ridge_within_200": 0.6733333333333333
+    },
+    "1500-1799": {
+      "n": 150,
+      "baseline_mae": 118.33650940596591,
+      "baseline_bias": -26.083324663342175,
+      "ridge_mae": 152.59589193715354,
+      "ridge_bias": -38.86257393050541,
+      "ridge_within_200": 0.6333333333333333
+    },
+    "1800-2099": {
+      "n": 150,
+      "baseline_mae": 160.20211689436016,
+      "baseline_bias": -146.88885474916978,
+      "ridge_mae": 157.3152783630493,
+      "ridge_bias": -85.11943062924405,
+      "ridge_within_200": 0.6866666666666666
+    },
+    "2100+": {
+      "n": 150,
+      "baseline_mae": 290.15441902562304,
+      "baseline_bias": -289.0009471223465,
+      "ridge_mae": 171.65156370640727,
+      "ridge_bias": -118.79759899829136,
+      "ridge_within_200": 0.64
+    }
+  }
+}

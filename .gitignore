@@ -1,0 +1,24 @@
+# Environments & Python cache
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# IDE & OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Local Stockfish binaries (users download separately)
+engines/
+
+# Heavy raw/processed datasets (keep data/eco_openings.json)
+data/*.parquet
+data/*.pgn
+data/*.zst
+data/*.csv
+
+models/*elo*_v1.*
+models/*elo*_v2.*
